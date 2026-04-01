@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <title>ROG Synapse | Neural Link Initializing</title>
+    <style>
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        /* 初始載入動畫 */
+        #loader {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .eye-logo {
+            width: 150px;
+            filter: drop-shadow(0 0 10px #ff0032);
+            margin-bottom: 20px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(1); opacity: 0.8; }
+        }
+
+        .loading-text {
+            font-size: 14px;
+            letter-spacing: 2px;
+            color: #ff0032;
+            text-transform: uppercase;
+        }
+
+        /* 惡搞內容 */
+        #joke-content {
+            display: none;
+            animation: fadeIn 0.5s forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 { font-size: 4rem; margin-bottom: 10px; color: #ff0032; }
+        p { font-size: 1.5rem; color: #ccc; }
+        
+        .back-button {
+            margin-top: 30px;
+            padding: 10px 30px;
+            border: 1px solid #ff0032;
+            background: transparent;
+            color: #ff0032;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .back-button:hover {
+            background: #ff0032;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loader">
+        <img src="https://dlcdnstatic.asus.com/asp/rog/v2/img/rog-logo.png" class="eye-logo" alt="ROG">
+        <div class="loading-text" id="status">正在同步大腦皮層訊號...</div>
+    </div>
+
+    <div id="joke-content">
+        <h1>APRIL FOOLS!</h1>
+        <p>你的大腦很強，但 <b>ROG Synapse</b> 還在夢中。</p>
+        <p style="font-size: 1rem;">(不過... 或許未來的某一天真的會實現呢？)</p>
+        <button class="back-button" onclick="location.href='https://rog.asus.com/'">回到現實世界</button>
+    </div>
+
+    <script>
+        const statuses = [
+            "正在偵測神經元突觸...",
+            "正在載入 1680 萬色光譜能量...",
+            "正在分析 0ms 意識延遲參數...",
+            "警告：偵測到過強的信仰能量！",
+            "正在建立 Neural Link..."
+        ];
+        
+        let i = 0;
+        const statusEl = document.getElementById('status');
+        
+        const interval = setInterval(() => {
+            statusEl.innerText = statuses[i];
+            i++;
+            if (i >= statuses.length) {
+                clearInterval(interval);
+                setTimeout(revealJoke, 1000);
+            }
+        }, 1200);
+
+        function revealJoke() {
+            document.getElementById('loader').style.display = 'none';
+            document.getElementById('joke-content').style.display = 'block';
+            // 可以在這裡加一個彩帶特效或是 Rickroll 影片
+        }
+    </script>
+</body>
+</html>
